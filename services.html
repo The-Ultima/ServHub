@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search and book local home services with ServHub.">
+  <meta name="theme-color" content="#f5f8ff">
+  <link rel="icon" type="image/png" href="/assets/logo1.png">
+  <link rel="stylesheet" href="/assets/services.css">
+  <title>Find services | ServHub</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="ServHub home">
+        <img src="assets/logo1.png" alt="ServHub">
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a class="active" href="/services" aria-current="page">Services</a>
+        <a href="/login">Customer / Provider Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="catalog-hero">
+      <div class="page-container">
+        <p class="eyebrow">ServHub marketplace</p>
+        <h1>Find the service you need.</h1>
+        <p>Meet local professionals, compare their experience, and request the help you need.</p>
+        <form class="search-form" id="searchForm" role="search">
+          <label class="visually-hidden" for="serviceSearch">Search service providers</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="serviceSearch" type="search" placeholder="Search a provider, service, or location..." autocomplete="off">
+          <button type="submit">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="page-container catalog-layout">
+      <aside class="category-panel" aria-labelledby="categoryTitle">
+        <h2 id="categoryTitle">Service types</h2>
+        <div class="category-list" id="categoryFilters" aria-label="Filter by category"></div>
+      </aside>
+
+      <section class="catalog-content" aria-labelledby="resultsTitle">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">Explore local help</p>
+            <h2 id="resultsTitle">Available providers</h2>
+          </div>
+          <p id="resultsCount" role="status" aria-live="polite">Loading providers...</p>
+        </div>
+        <div class="service-listings" id="serviceListings"></div>
+        <p class="empty-state" id="emptyState" hidden>No providers match this search yet. Try another service or <a href="/login?mode=signup">join as a provider</a>.</p>
+        <p class="status-message" id="catalogStatus" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <section class="bookings-section page-container" id="bookingsSection" hidden>
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">Your account</p>
+          <h2>My bookings</h2>
+        </div>
+      </div>
+      <div class="booking-list" id="bookingList"></div>
+      <p class="empty-state" id="noBookings" hidden>You have no bookings yet.</p>
+    </section>
+  </main>
+
+  <dialog class="booking-dialog" id="bookingDialog" aria-labelledby="bookingTitle">
+    <form class="booking-form" id="bookingForm">
+      <button class="dialog-close" id="closeDialog" type="button" aria-label="Close booking form">×</button>
+      <p class="eyebrow">Request a service</p>
+      <h2 id="bookingTitle">Book service</h2>
+      <p class="booking-service-name" id="bookingServiceName"></p>
+      <input id="bookingServiceId" name="serviceId" type="hidden">
+      <input id="bookingProviderId" name="providerId" type="hidden">
+
+      <div class="field">
+        <label for="bookingDate">Preferred date</label>
+        <input id="bookingDate" name="date" type="date" required>
+      </div>
+      <div class="field">
+        <label for="bookingTime">Preferred time</label>
+        <input id="bookingTime" name="time" type="time" required>
+      </div>
+      <div class="field">
+        <label for="bookingAddress">Service location</label>
+        <textarea id="bookingAddress" name="address" rows="3" minlength="5" maxlength="200" placeholder="Enter your full service address" required></textarea>
+      </div>
+      <p class="form-status" id="bookingStatus" role="status" aria-live="polite"></p>
+      <button class="primary-button" id="confirmBooking" type="submit">Confirm booking request</button>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>© <span id="currentYear"></span> ServHub. Connecting local service providers with clients.</p>
+  </footer>
+  <script src="assets/services.js" defer></script>
+</body>
+</html>

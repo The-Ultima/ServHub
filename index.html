@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ServHub connects local service providers with clients.">
+  <link rel="icon" type="image/png" href="assets/logo1.png">
+  <title>ServHub | Connecting Local Service Providers</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #38bdf8;
+      --ink: #172033;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      padding: 24px;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.12);
+      text-align: center;
+    }
+
+    header img {
+      width: 180px;
+      max-width: 100%;
+      transition: transform 0.2s ease;
+    }
+
+    header img:hover {
+      transform: scale(1.05);
+    }
+
+    header h3 {
+      margin: 8px 0 18px;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    nav a {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--primary);
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    nav a:hover {
+      transform: translateY(-2px);
+      background: var(--secondary);
+    }
+
+    nav .login-link {
+      color: var(--primary);
+      background: #eaf3ff;
+    }
+
+    nav .login-link:hover {
+      color: #fff;
+      background: var(--primary);
+    }
+
+    .services {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .services h2 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .service-slider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .service-grid {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      border-radius: 16px;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .service-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .service-card {
+      flex: 0 0 100%;
+      padding: 14px;
+      border: 1px solid rgba(37, 99, 235, 0.12);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.12);
+      scroll-snap-align: start;
+    }
+
+    .service-poster {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .slide-button {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--primary);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .slide-button:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+
+    .slide-button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .about-section {
+      max-width: 1000px;
+      margin: 0 auto 48px;
+      padding: 32px;
+      border: 1px solid rgba(37, 99, 235, 0.12);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.1);
+      scroll-margin-top: 24px;
+    }
+
+    .about-section h2 {
+      margin-bottom: 12px;
+      color: var(--primary);
+      font-size: 1.8rem;
+    }
+
+    .about-section h3 {
+      margin: 24px 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .about-section p {
+      margin: 0 0 12px;
+      color: #4b5870;
+      line-height: 1.7;
+    }
+
+    .about-section ul {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding-left: 22px;
+      color: #4b5870;
+    }
+
+    .about-section li {
+      padding-left: 4px;
+      line-height: 1.65;
+    }
+
+    .about-section li strong {
+      color: var(--ink);
+    }
+
+    .contact-section {
+      max-width: 1000px;
+      margin: 0 auto 48px;
+      padding: 28px 32px;
+      border: 1px solid rgba(37, 99, 235, 0.12);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.1);
+      scroll-margin-top: 24px;
+    }
+
+    .contact-section h2 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1.6rem;
+    }
+
+    .contact-section p {
+      margin: 0 0 18px;
+      color: #4b5870;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-links a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      padding: 9px 16px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .contact-links a:hover {
+      background: var(--secondary);
+    }
+
+    @media (max-width: 520px) {
+      header {
+        padding: 20px 14px;
+      }
+
+      nav ul {
+        gap: 8px;
+      }
+
+      nav a {
+        padding: 9px 12px;
+        font-size: 0.9rem;
+      }
+
+      .services {
+        margin: 30px auto;
+        padding: 0 14px;
+      }
+
+      .slide-button {
+        width: 36px;
+        height: 36px;
+      }
+
+      .service-card {
+        padding: 8px;
+      }
+
+      .about-section {
+        margin: 0 14px 30px;
+        padding: 22px;
+      }
+
+      .about-section h2 {
+        font-size: 1.55rem;
+      }
+
+      .contact-section {
+        margin: 0 14px 30px;
+        padding: 22px;
+      }
+
+      .contact-links {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" aria-label="ServHub home">
+      <img src="assets/logo1.png" alt="ServHub">
+    </a>
+    <h3>Connecting Local Service Providers with Clients</h3>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="/services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="login-link" href="/login">Customer / Provider Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="services" id="services" aria-labelledby="servicesTitle">
+      <h2 id="servicesTitle">Top Services</h2>
+      <div class="service-slider">
+        <button class="slide-button" id="previousSlide" type="button" aria-label="Previous service">‹</button>
+        <div class="service-grid" id="serviceSlides">
+          <article class="service-card" aria-label="Plumbing service">
+            <a href="/services?category=plumbing" aria-label="Browse plumbing providers">
+              <img class="service-poster" src="assets/plumber_poster.png" alt="Poster advertising plumbing repair and installation services" fetchpriority="high">
+            </a>
+          </article>
+          <article class="service-card" aria-label="Electrical service">
+            <a href="/services?category=electrical" aria-label="Browse electrical providers">
+              <img class="service-poster" src="assets/electrician_poster.png" alt="Poster advertising electrical repair and installation services" loading="lazy">
+            </a>
+          </article>
+          <article class="service-card" aria-label="Cleaning service">
+            <a href="/services?category=cleaning" aria-label="Browse cleaning providers">
+              <img class="service-poster" src="assets/cleaner_poster.png" alt="Poster advertising professional cleaning services" loading="lazy">
+            </a>
+          </article>
+          <article class="service-card" aria-label="Painter service">
+            <a href="/services?category=painting" aria-label="Browse painter providers">
+              <img class="service-poster" src="assets/painter_poster.png" alt="Poster advertising interior and exterior painting services" loading="lazy">
+            </a>
+          </article>
+          <article class="service-card" aria-label="Chef service">
+            <a href="/services?category=chef" aria-label="Browse chef providers">
+              <img class="service-poster" src="assets/chef_poster.png" alt="Poster advertising private chef and meal preparation services" loading="lazy">
+            </a>
+          </article>
+        </div>
+        <button class="slide-button" id="nextSlide" type="button" aria-label="Next service">›</button>
+      </div>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">About ServHub</h2>
+      <p>ServHub is a centralized digital platform built to connect users with essential services quickly, clearly, and reliably. Instead of searching across scattered sources, ServHub brings key services together in one organized space so you can find what you need with minimal effort.</p>
+
+      <h3>What We Aim to Deliver</h3>
+      <ul>
+        <li><strong>Effortless Discovery:</strong> Clear categories and straightforward navigation that help you locate the right service without confusion.</li>
+        <li><strong>Practical Reliability:</strong> Accurate, structured, and easy-to-use resources designed around real everyday needs.</li>
+        <li><strong>Continuous Improvement:</strong> Regular updates and refinements to make the platform faster, cleaner, and more helpful over time.</li>
+      </ul>
+
+      <h3>Our Vision</h3>
+      <p>Our goal is to make accessing everyday services feel seamless and dependable—saving you time while keeping everything intuitive and accessible.</p>
+      <p>Whether you are exploring what ServHub offers for the first time or returning to get things done faster, we are glad to have you here. Have a suggestion or looking for something specific? Feel free to reach out—we are always building toward a better experience.</p>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contactTitle">
+      <h2 id="contactTitle">Contact ServHub</h2>
+      <p>Have a suggestion or looking for something specific? Get in touch.</p>
+      <div class="contact-links">
+        <a href="https://wa.me/919635288620" target="_blank" rel="noopener noreferrer">WhatsApp: +91 96352 88620</a>
+        <a href="mailto:atindas13245@gmail.com">Email: atindas13245@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/home.js"></script>
+</body>
+</html>

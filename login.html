@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in or create a ServHub customer or service provider account.">
+  <meta name="theme-color" content="#f5f8ff">
+  <link rel="icon" type="image/png" href="assets/logo1.png">
+  <link rel="stylesheet" href="assets/auth.css">
+  <title>Sign in | ServHub</title>
+</head>
+<body>
+  <main class="auth-layout">
+    <aside class="welcome-panel">
+      <a class="brand" href="/" aria-label="ServHub home">
+        <img src="assets/logo1.png" alt="ServHub">
+      </a>
+      <nav class="auth-navigation" aria-label="Main navigation">
+        <a class="back-link" href="/">← Home</a>
+        <a class="back-link" href="/services">Browse services</a>
+      </nav>
+
+      <div class="welcome-copy">
+        <span class="welcome-label"><span class="status-dot"></span> Your local service hub</span>
+        <h1>Everyday help,<br>right around<br><span>the corner.</span></h1>
+        <p>One simple place to discover trusted services for your home and connect with local professionals.</p>
+        <div class="welcome-points">
+          <div><span class="point-icon" aria-hidden="true">⌕</span><span>Find a service that fits</span></div>
+          <div><span class="point-icon" aria-hidden="true">↗</span><span>Connect with local pros</span></div>
+        </div>
+      </div>
+
+      <div class="panel-decoration" aria-hidden="true">
+        <span class="decor-ring ring-one"></span>
+        <span class="decor-ring ring-two"></span>
+        <span class="decor-star">✳</span>
+      </div>
+      <p class="panel-caption">Local services. A little more simple.</p>
+    </aside>
+
+    <section class="form-side">
+      <section class="auth-card" aria-labelledby="authTitle">
+        <div id="authView">
+          <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="Account action">
+            <button class="mode-tab is-active" id="loginTab" type="button" role="tab" aria-selected="true">Sign in</button>
+            <button class="mode-tab" id="signupTab" type="button" role="tab" aria-selected="false">Create account</button>
+          </div>
+
+          <div class="form-heading">
+            <p class="eyebrow">Welcome to ServHub</p>
+            <h2 id="authTitle">Welcome back</h2>
+            <p class="card-copy" id="authDescription">Sign in to pick up where you left off.</p>
+          </div>
+
+          <form id="authForm">
+            <div class="field" id="nameField" hidden>
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="How should we call you?">
+            </div>
+
+            <fieldset class="role-field" id="roleField">
+              <legend>I am joining as a</legend>
+              <div class="role-options">
+                <label class="role-option">
+                  <input type="radio" name="role" value="customer" checked>
+                  <span class="role-icon" aria-hidden="true">⌂</span>
+                  <span class="role-label">Customer</span>
+                </label>
+                <label class="role-option">
+                  <input type="radio" name="role" value="provider">
+                  <span class="role-icon" aria-hidden="true">✳</span>
+                  <span class="role-label">Service provider</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field" id="phoneField">
+              <label for="phone">Mobile number</label>
+              <div class="phone-input">
+                <span class="country-code">🇮🇳 <span>+91</span></span>
+                <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" placeholder="98765 43210" aria-describedby="phoneHelp" required>
+              </div>
+              <small id="phoneHelp">Use your 10-digit Indian mobile number.</small>
+            </div>
+
+            <div class="provider-fields" id="providerFields" hidden>
+              <div class="field">
+                <label for="providerAddress">Service address</label>
+                <textarea id="providerAddress" name="address" rows="2" minlength="5" maxlength="200" placeholder="Business or service location"></textarea>
+              </div>
+              <div class="provider-details">
+                <div class="field">
+                  <label for="providerService">Service category</label>
+                  <select id="providerService" name="serviceId" disabled>
+                    <option value="">Loading services...</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="providerExperience">Experience</label>
+                  <div class="experience-input">
+                    <input id="providerExperience" name="experienceYears" type="number" min="0" max="60" step="1" placeholder="0">
+                    <span>years</span>
+                  </div>
+                </div>
+              </div>
+              <label class="whatsapp-opt-in">
+                <input id="providerWhatsappOptIn" name="whatsappNotificationsOptIn" type="checkbox">
+                <span>Send booking alerts to my WhatsApp (optional).</span>
+              </label>
+            </div>
+
+            <div class="field" id="passwordField">
+              <div class="label-row">
+                <label for="password">Password</label>
+                <span class="password-hint">At least 8 characters</span>
+              </div>
+              <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="Enter your password" required>
+            </div>
+
+            <button class="submit-button" id="submitButton" type="submit">
+              <span>Sign in</span><span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="status-message" id="statusMessage" role="status" aria-live="polite"></p>
+          </form>
+
+          <p class="form-note"><span aria-hidden="true">♧</span> Your account details stay private and secure.</p>
+        </div>
+
+        <div class="account-view" id="accountView" hidden>
+          <p class="eyebrow">You are signed in</p>
+          <h2 id="welcomeMessage">Welcome</h2>
+          <p class="card-copy" id="accountDescription"></p>
+          <a class="account-services-link" href="/services">View the services directory</a>
+          <button class="settings-toggle" id="settingsToggle" type="button" aria-expanded="false" aria-controls="profileSettings">
+            Account settings
+          </button>
+          <div class="provider-notification-controls" id="providerNotificationControls" hidden>
+            <label class="whatsapp-opt-in">
+              <input id="providerNotificationsEnabled" type="checkbox">
+              <span>Receive new booking alerts on WhatsApp.</span>
+            </label>
+            <p class="status-message" id="providerNotificationStatus" role="status" aria-live="polite"></p>
+          </div>
+          <section class="profile-settings" id="profileSettings" aria-labelledby="settingsTitle" hidden>
+            <h3 id="settingsTitle">Profile settings</h3>
+            <form id="profileSettingsForm">
+              <fieldset class="profile-fields" id="profileFields">
+                <div class="field">
+                  <label for="profileName">Full name</label>
+                  <input id="profileName" name="name" type="text" minlength="2" maxlength="80" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="profilePhone">Mobile number</label>
+                  <div class="phone-input">
+                    <span class="country-code">🇮🇳 <span>+91</span></span>
+                    <input id="profilePhone" name="phone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" autocomplete="tel-national" required>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="profileEmail">Email address</label>
+                  <input id="profileEmail" name="email" type="email" maxlength="254" autocomplete="email">
+                </div>
+                <div class="field">
+                  <label for="profileAddress">Address</label>
+                  <textarea id="profileAddress" name="address" rows="2" maxlength="200" autocomplete="street-address"></textarea>
+                </div>
+                <div id="providerProfileFields" hidden>
+                  <div class="field">
+                    <label for="profileService">Service category</label>
+                    <select id="profileService" name="serviceId" disabled></select>
+                  </div>
+                  <div class="field">
+                    <label for="profileExperience">Experience</label>
+                    <div class="experience-input">
+                      <input id="profileExperience" name="experienceYears" type="number" min="0" max="60" step="1">
+                      <span>years</span>
+                    </div>
+                  </div>
+                </div>
+                <button class="submit-button" id="saveProfileButton" type="submit">Save profile</button>
+              </fieldset>
+
+              <p class="status-message" id="profileStatus" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="profile-photo-editor">
+              <h4>Profile picture</h4>
+              <img id="profilePhotoPreview" alt="Profile picture preview" hidden>
+              <p id="profilePhotoPlaceholder">No profile picture added.</p>
+              <div class="field">
+                <label for="profilePhotoInput">Choose a picture</label>
+                <input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp">
+                <small>JPG, PNG, or WebP; maximum 2 MB.</small>
+              </div>
+              <button class="text-button" id="uploadProfilePhoto" type="button" disabled>Upload picture</button>
+              <button class="text-button" id="removeProfilePhoto" type="button" hidden>Remove picture</button>
+              <p class="status-message" id="profilePhotoStatus" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="provider-listing-controls" id="providerListingControls" hidden>
+              <h4>Service profile visibility</h4>
+              <p id="providerListingDescription"></p>
+              <button class="text-button" id="providerListingButton" type="button"></button>
+              <p class="status-message" id="providerListingStatus" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+          <button class="submit-button secondary-button" id="logoutButton" type="button">Sign out</button>
+          <p class="status-message" id="accountStatus" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <footer class="auth-footer">
+        <p>© <span id="currentYear"></span> ServHub <span aria-hidden="true">·</span> Made for your neighborhood</p>
+      </footer>
+    </section>
+  </main>
+  <script src="assets/auth.js" defer></script>
+</body>
+</html>
