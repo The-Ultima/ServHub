@@ -671,7 +671,7 @@ app.post("/api/profile/update", authRateLimit, requireAuthenticated, asyncRoute(
   }
 
   return response.json({ user: publicUser(getUserById.get(request.user.id)) });
-});
+}));
 
 app.post("/api/providers/listing", authRateLimit, requireAuthenticated, (request, response) => {
   if (request.user.role !== "provider") {
